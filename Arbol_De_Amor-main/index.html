@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Árbol de Amor Animado</title>
+    <meta name="author" content="Zero">
+    <meta name="copyright" content="Zero - Código libre no comercial">
+    <meta name="description" content="Árbol de Amor Animado: una sorpresa interactiva y romántica para dedicar a tu pareja o ser querido. Código libre para uso personal, educativo o de inspiración.">
+    <meta name="keywords" content="amor, sorpresa, romántico, dedicatoria, animación, árbol, corazones, pareja, aniversario, regalo digital">
+    <meta name="robots" content="index, follow">
+    <link rel="stylesheet" href="Css/style.css">
+    <link rel="stylesheet" href="Css/style.mobile.css" media="only screen and (max-width: 600px)">
+    <style>
+      .tree-container {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 400px;
+        height: 400px;
+        z-index: 2;
+      }
+      .animated-heart {
+        transform-origin: center;
+        animation: beat 1s infinite;
+      }
+      @keyframes beat {
+        0%, 100% { transform: scale(1); }
+        20% { transform: scale(1.1); }
+        40% { transform: scale(0.95); }
+        60% { transform: scale(1.08); }
+        80% { transform: scale(1); }
+      }
+      /* Estilos para a contagem regressiva */
+      #countdown {
+        position: fixed;
+        bottom: 50px; /* deixei espaço pro botão */
+        left: 50%;
+        transform: translateX(-50%);
+        transform-origin: center; /* garante que não mexa no hover */
+        background: rgba(255,255,255,0.85);
+        color: #e60026;
+        font-size: 1.2em;
+        padding: 12px 20px;
+        border-radius: 12px;
+        box-shadow: 0 2px 6px gba(0,0,0,0.2);
+        z-index: 101;
+        text-align: center;
+      }
+
+      /* Botão da música */
+      #music-btn {
+        position: fixed;
+        bottom: 10px;
+        left: 90%;
+        transform: translateX(-50%);
+        transform-origin: center; /* garante que não mexa no hover */
+        background: white;
+        color: #080808;
+        border: none;
+        padding: 12px 20px;
+        font-size: 1em;
+        border-radius: 12px;
+        cursor: pointer;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        z-index: 101;
+        transition: background 0.3s, transform 0.2s;
+      }
+      #music-btn:hover {
+        background: #f5f5f5;
+        transform: translateX(-50%) scale(1.05); /* mantém centralizado */
+      }
+    </style>
+</head>
+<body>
+    <div id="floating-objects"></div>
+    <div class="dedication-text" id="dedication-text">
+      <div class="signature" id="signature"></div>
+    </div>
+    <!-- Contagem regressiva -->
+    <div id="countdown"></div>
+    <div class="tree-container" id="tree-container"></div>
+
+    <!-- Música -->
+    <audio id="bg-music" src="Music/Ed Sheeran - Photograph (Official Lyric Video).mp3" preload="auto"></audio>
+    <button id="music-btn">⏸ Pausar Música</button>
+
+    <script src="Js/script.js"></script>
+
+    <script>
+      const music = document.getElementById("bg-music");
+      const musicBtn = document.getElementById("music-btn");
+
+      // Faz a música iniciar em 10s quando a página carregar
+      window.addEventListener("load", () => {
+        music.currentTime = 10;
+        music.play().catch(() => {
+          console.log("Autoplay bloqueado, usuário precisa interagir.");
+        });
+      });
+
+      // Alternar entre play/pause
+      musicBtn.addEventListener("click", () => {
+        if (music.paused) {
+          music.play(pause)
+          musicBtn.textContent = "⏸ Pausar Música";
+        } else {
+          music.pause(autoplay)
+          musicBtn.textContent = "▶ Tocar Música";
+        }
+      });
+    </script>
+</body>
+</html>
+
